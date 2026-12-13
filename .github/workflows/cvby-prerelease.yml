@@ -42,7 +42,7 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
       - name: Create GitHub prerelease
         env:
-          GH_TOKEN: ${{ github.token }}
+                    GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.prerelease_tag }}
         run: |
           gh release create "$TAG" app/build/outputs/apk/release/*.apk --repo "$GITHUB_REPOSITORY" --prerelease --title "FlorisBoard $TAG" --notes "Cvby private Simplified Chinese build. Signed with the cvby release key. Package: com.cvby.florisboard."
