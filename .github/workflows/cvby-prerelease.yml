@@ -48,4 +48,4 @@ jobs:
           gh release create "$TAG" app/build/outputs/apk/release/*.apk --repo "$GITHUB_REPOSITORY" --prerelease --title "FlorisBoard $TAG" --notes "Cvby private Simplified Chinese build. Signed with the cvby release key. Package: com.cvby.florisboard."
       - name: Remove temporary signing key
         if: always()
-        run: rm -f "$RUNNER_TEMP/cvby-release.keystore"
+                run: rm -f "$RUNNER_TEMP/cvby-release.keystore"
