@@ -63,7 +63,7 @@ configure<ApplicationExtension> {
     }
 
     defaultConfig {
-        applicationId = "dev.patrickgold.florisboard"
+        applicationId = providers.gradleProperty("cvbyApplicationId").orElse("dev.patrickgold.florisboard").get()
         minSdk = providers.gradleProperty("projectMinSdk").get().toInt()
         targetSdk = providers.gradleProperty("projectTargetSdk").get().toInt()
         versionCode = providers.gradleProperty("projectVersionCode").get().toInt()
@@ -96,6 +96,15 @@ configure<ApplicationExtension> {
         compose = true
     }
 
+    signingConfigs {
+        create("cvbyRelease") {
+            val ks = System.getenv("CVBY_KEYSTORE_FILE") ?: error("CVBY_KEYSTORE_FILE is required for release builds")
+            storeFile = file(ks)
+            storePassword = System.getenv("CVBY_KEYSTORE_PASSWORD") ?: error("CVBY_KEYSTORE_PASSWORD is required")
+            keyAlias = System.getenv("CVBY_KEY_ALIAS") ?: error("CVBY_KEY_ALIAS is required")
+            keyPassword = System.getenv("CVBY_KEY_PASSWORD") ?: error("CVBY_KEY_PASSWORD is required")
+        }
+    }
     buildTypes {
         named("debug") {
             applicationIdSuffix = ".debug"
@@ -115,6 +124,7 @@ configure<ApplicationExtension> {
         }
 
         named("release") {
+            signingConfig = signingConfigs.getByName("cvbyRelease")
             versionNameSuffix = projectVersionNameSuffix
 
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

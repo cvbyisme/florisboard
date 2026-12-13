@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">FlorisBoard</string>
+    <string name="app_name">FlorisBoard CVBY</string>
     <string name="key__phone_pause" comment="Label for the Pause key in the telephone keyboard layout">暂停</string>
     <string name="key__phone_wait" comment="Label for the Wait key in the telephone keyboard layout">等待</string>
     <string name="key_popup__threedots_alt" comment="Content description for the three-dots icon in a key popup">三点图标。如果可见，表明长按后可使用更多字符。</string>
@@ -1028,21 +1028,102 @@
     <!-- Unit strings (symbols) -->
     <!-- Unit strings (written words) -->
     <plurals name="unit__hours__written">
+        <item quantity="one">{v} 小时</item>
         <item quantity="other">{v} 小时</item>
     </plurals>
     <plurals name="unit__minutes__written">
-        <item quantity="other">{v} 分</item>
+        <item quantity="one">{v} 分钟</item>
+        <item quantity="other">{v} 分钟</item>
     </plurals>
     <plurals name="unit__seconds__written">
+        <item quantity="one">{v} 秒</item>
         <item quantity="other">{v} 秒</item>
     </plurals>
     <plurals name="unit__items__written">
+        <item quantity="one">{v} 项</item>
         <item quantity="other">{v} 项</item>
     </plurals>
     <plurals name="unit__characters__written">
-        <item quantity="other">字符</item>
+        <item quantity="one">{v} 个字符</item>
+        <item quantity="other">{v} 个字符</item>
     </plurals>
     <plurals name="unit__candidates__written">
-        <item quantity="other">候选</item>
+        <item quantity="one">{v} 个候选项</item>
+        <item quantity="other">{v} 个候选项</item>
     </plurals>
+
+    <string name="action__back">返回</string>
+    <string name="action__change">更改</string>
+    <string name="action__continue">继续</string>
+    <string name="backup_and_restore__restore__file_name_query_error">查询所选文件名时发生错误。</string>
+    <string name="crash_dialog__bug_report_template" comment="Name of the template to use in the GitHub issue tracker (is always in English)">崩溃报告</string>
+    <string name="enum__long_press_key_hint_placement__bottom_center" comment="Enum value label">底部居中</string>
+    <string name="enum__long_press_key_hint_placement__bottom_end" comment="Enum value label">底部末端</string>
+    <string name="enum__long_press_key_hint_placement__bottom_start" comment="Enum value label">底部起始处</string>
+    <string name="enum__long_press_key_hint_placement__top_center" comment="Enum value label">顶部居中</string>
+    <string name="enum__long_press_key_hint_placement__top_end" comment="Enum value label">顶部末端</string>
+    <string name="enum__long_press_key_hint_placement__top_start" comment="Enum value label">顶部起始处</string>
+    <string name="enum__swipe_action__toggle_compact_layout" comment="Enum value label">切换紧凑布局</string>
+    <string name="pref__clipboard__show_sensitive__label">显示敏感剪贴板内容</string>
+    <string name="pref__clipboard__show_sensitive__summary">始终显示剪贴板中的敏感内容（屏幕共享时可能泄露信息）</string>
+    <string name="pref__keyboard__group_flicks__label" comment="Preference group title">滑动手势</string>
+    <string name="pref__keyboard__group_long_press__label" comment="Preference group title">长按</string>
+    <string name="pref__keyboard__group_multi_tap__label" comment="Preference group title">多次点按</string>
+    <string name="pref__keyboard__key_spacing__label" comment="Preference title">按键间距系数</string>
+    <string name="pref__keyboard__long_press_key_hint_enabled__label" comment="Preference title">显示提示</string>
+    <string name="pref__keyboard__long_press_key_hint_enabled__summary" comment="Preference summary">显示按键长按时可输入的默认字符（如有）</string>
+    <string name="pref__keyboard__long_press_key_hint_placement__label" comment="Preference title">提示位置</string>
+    <string name="pref__keyboard__long_press_timeout__label" comment="Preference title">长按时长</string>
+    <string name="pref__keyboard__multi_tap_key_hint_enabled__label" comment="Preference title">显示多次点按高亮</string>
+    <string name="pref__keyboard__multi_tap_key_hint_enabled__summary" comment="Preference summary">多次点按手势进行时，高亮显示待输出内容</string>
+    <string name="pref__keyboard__multi_tap_timeout__label" comment="Preference title">多次点按间隔</string>
+    <string name="pref__keyboard__timeout_pref_use_system_summary" comment="Summary of the long press/multi tap timeout pref to indicate that the current mode is infer from system. {v} refers to the current system value in ms.">使用系统设置（{v} 毫秒）</string>
+    <string name="pref__keyboard__timeout_pref_use_system_switch" comment="Label of the 'Use system' switch within the long press/multi tap timeout dialogs">使用系统设置</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label" comment="Preference title">系统自动填充建议</string>
+    <string name="pref__suggestion__block_possibly_offensive__summary" comment="Preference summary">输入时不建议可能具有冒犯性的词语</string>
+    <string name="pref__typing__shift_key_behavior__label" comment="Preference title">Shift 键行为</string>
+    <string name="pref__typing_caps_group__title" comment="Title of Typing > Caps group">大小写转换</string>
+    <string name="quick_action__share" comment="Please mind the limited available space for the quick action strings">分享</string>
+    <string name="quick_action__share__tooltip">分享所选文本</string>
+    <string name="settings__fn_key__add_action_dialog_title">添加操作</string>
+    <string name="settings__fn_key__edit_action_dialog_title">编辑操作</string>
+    <string name="settings__fn_key__long_press_add_action_btn">添加长按操作</string>
+    <string name="settings__fn_key__long_press_group_title">长按操作</string>
+    <string name="settings__fn_key__short_press_group_title">短按操作</string>
+    <string name="settings__fn_key__spotlight_switch_text" comment="Spotlight switch text of Fn key screen (shown at the top of the Fn key screen)">显示通用 Fn 键</string>
+    <string name="settings__fn_key__spotlight_text" comment="Spotlight text of Fn key screen (shown at the top of the Fn key screen)">在所有支持的键盘布局中显示通用 Fn 键。通常 Fn 键位于空格键左侧，具体位置可能因布局而异。</string>
+    <string name="settings__fn_key__summary" comment="Summary of Fn key screen (shown in Keyboard screen)">配置 Fn 键及其关联操作</string>
+    <string name="settings__fn_key__title" comment="Title of Fn key screen">Fn 键与操作</string>
+    <string name="settings__theme_editor__add_output">添加按键输出</string>
+    <string name="settings__theme_editor__edit_output">编辑按键输出</string>
+    <string name="settings__theme_editor__no_values_defined">尚未定义任何值。</string>
+    <string name="settings__theme_editor__output_already_exists">此输出已存在。</string>
+    <string name="settings__theme_editor__output_placeholder">输出内容</string>
+    <string name="settings__theme_editor__output_recording_help_text">要查找按键的输出内容，请使用下方输入框中的录制按钮。启用后，录制器会捕获下一次按键并将输出填入输入框。</string>
+    <string name="settings__theme_editor__output_recording_placeholder">正在录制…</string>
+    <string name="settings__theme_editor__output_recording_requires_default_ime_floris">要录制按键输出，{app_name} 必须设为默认键盘。</string>
+    <string name="setup__enable_ime__summary">请在系统设置中启用键盘。</string>
+    <string name="setup__finish_up__summary">初始设置已完成。现在可以在设置应用中自定义使用体验。</string>
+    <string name="setup__footer__source_code" comment="Source code label for URL">源代码</string>
+    <string name="setup__grant_notification_permission__skip_btn">暂时跳过</string>
+    <string name="setup__grant_notification_permission__summary">仅在应用崩溃时使用。</string>
+    <string name="setup__info__got_it">知道了</string>
+    <string name="setup__info__label">更多信息</string>
+    <string name="setup__select_ime__summary">选择此键盘作为当前输入法。</string>
+    <string name="setup__step_required_hint__label">完成此步骤后才能使用 {app_name}。准备就绪后将自动进入下一步。</string>
+    <string name="setup__welcome__get_started_btn">开始使用</string>
+    <string name="setup__welcome__restore_btn">我有备份</string>
+    <string name="setup__welcome__summary">感谢使用 {app_name}！此快速设置向导将帮助你完成 {app_name} 的初始配置。</string>
+    <string name="setup__welcome__title" comment="Title of Setup">欢迎！</string>
+    <string name="unit__display_pixel__symbol">{v} dp</string>
+    <string name="unit__display_pixel_per_seconds__symbol">{v} dp/秒</string>
+    <string name="unit__hours__symbol">{v} 小时</string>
+    <string name="unit__milliseconds__symbol">{v} 毫秒</string>
+    <string name="unit__minutes__symbol">{v} 分钟</string>
+    <string name="unit__percent__symbol">{v}%</string>
+    <string name="unit__seconds__symbol">{v} 秒</string>
+
+
+
+
 </resources>
