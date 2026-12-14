@@ -1147,4 +1147,11 @@
         <item quantity="other">{v} candidates</item>
     </plurals>
 
+    <string name="settings__typing__release_notice">Suggestions (except system autofill) and spell checking are not available in this prerelease.</string>
+    <string name="settings__gestures__glide_notice">Glide typing is currently unavailable and will be re-implemented with the new keyboard layout engine.</string>
+    <string name="pref__keyboard__key_press_animation__label">Key press animation</string>
+    <string name="pref__keyboard__key_press_animation__summary">Add a subtle scale and spring effect when keys are pressed.</string>
+    <string name="pref__keyboard__flick_key_hint_enabled__label">Show flick hints</string>
+    <string name="pref__keyboard__flick_key_hint_enabled__summary">Displays the flick key as a hint.</string>
+    <string name="pref__keyboard__flick_key_hint_placement__label">Flick hint placement</string>
 </resources>

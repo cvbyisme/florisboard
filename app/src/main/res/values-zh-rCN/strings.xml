@@ -1126,4 +1126,11 @@
 
 
 
+    <string name="settings__typing__release_notice">除系统自动填充建议外，本预发布版本暂不提供词语预测和拼写检查。</string>
+    <string name="settings__gestures__glide_notice">滑动输入功能正在重新设计，暂不可用。我们计划基于新的键盘布局引擎重新实现。</string>
+    <string name="pref__keyboard__key_press_animation__label">按键动画</string>
+    <string name="pref__keyboard__key_press_animation__summary">按下按键时显示轻微缩放和弹性效果。</string>
+    <string name="pref__keyboard__flick_key_hint_enabled__label">显示滑动提示</string>
+    <string name="pref__keyboard__flick_key_hint_enabled__summary">将滑动按键作为提示显示。</string>
+    <string name="pref__keyboard__flick_key_hint_placement__label">滑动提示位置</string>
 </resources>

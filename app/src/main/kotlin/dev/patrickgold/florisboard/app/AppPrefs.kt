@@ -420,6 +420,10 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
 
     val keyboard = Keyboard()
     inner class Keyboard {
+        val keyPressAnimation = boolean(
+            key = "keyboard__key_press_animation",
+            default = false,
+        )
         val windowConfig = custom(
             key = "keyboard__window_config",
             default = emptyMap(),

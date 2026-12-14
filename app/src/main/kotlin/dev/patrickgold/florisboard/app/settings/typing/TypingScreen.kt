@@ -82,14 +82,10 @@ fun TypingScreen() {
                 )
             }
 
-            // This card is temporary and is therefore not using a string resource (not so temporary as we thought...)
             FlorisErrorCard(
                 modifier = Modifier.padding(top = 32.dp),
-                text = """
-                Suggestions (except system autofill) and spell checking are not available in this release.
-            """.trimIndent().replace('\n', ' '),
+                text = stringRes(R.string.settings__typing__release_notice),
             )
-
             SegmentedListColumn(title = stringRes(R.string.pref__suggestion__title)) {
                 val countOffset = if (AndroidVersion.ATLEAST_API30_R) 1 else 0
                 val count = 3 + countOffset
