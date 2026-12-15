@@ -61,8 +61,20 @@ class SubtypeManager(context: Context) {
             } else {
                 emptyList()
             }
-            subtypes = list
-            evaluateActiveSubtype(list)
+            val chinese = Subtype(
+                id = -20261215L,
+                primaryLocale = dev.patrickgold.florisboard.lib.FlorisLocale.from("zh", "CN"),
+                secondaryLocales = emptyList(),
+                nlpProviders = SubtypeNlpProviderMap(
+                    suggestion = dev.patrickgold.florisboard.ime.nlp.PinyinLanguageProvider.ProviderId,
+                ),
+            )
+            val configured = if (list.any {
+                it.nlpProviders.suggestion == chinese.nlpProviders.suggestion
+            }) list else listOf(chinese) + list
+            subtypes = configured
+            evaluateActiveSubtype(configured)
+            if (configured != list) persistNewSubtypeList(configured)
         }
     }
 

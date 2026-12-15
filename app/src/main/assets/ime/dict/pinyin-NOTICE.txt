@@ -1,0 +1,3 @@
+Source: https://github.com/mozillazg/phrase-pinyin-data (large_pinyin.txt, version 0.20.1)
+MIT license; see pinyin-LICENSE.txt.
+FCBoard modifications: remove tone marks, normalize umlaut to v, index by pinyin, add common entries.
