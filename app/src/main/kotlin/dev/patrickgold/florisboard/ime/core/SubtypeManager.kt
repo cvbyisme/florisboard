@@ -56,7 +56,7 @@ class SubtypeManager(context: Context) {
     init {
         prefs.localization.subtypes.asFlow().collectLatestIn(scope) { listRaw ->
             flogDebug { listRaw }
-            val list = if (listRaw.isNotBlank()) {
+            val stored = if (listRaw.isNotBlank()) {
                 SubtypeJsonConfig.decodeFromString<List<Subtype>>(listRaw)
             } else {
                 emptyList()
@@ -69,12 +69,15 @@ class SubtypeManager(context: Context) {
                     suggestion = dev.patrickgold.florisboard.ime.nlp.PinyinLanguageProvider.ProviderId,
                 ),
             )
-            val configured = if (list.any {
+            val withChinese = if (stored.any {
                 it.nlpProviders.suggestion == chinese.nlpProviders.suggestion
-            }) list else listOf(chinese) + list
+            }) stored else stored + chinese
+            val configured = if (withChinese.size >= 2) withChinese else {
+                withChinese + Subtype.DEFAULT.copy(id = -20261214L)
+            }
             subtypes = configured
             evaluateActiveSubtype(configured)
-            if (configured != list) persistNewSubtypeList(configured)
+            if (configured != stored) persistNewSubtypeList(configured)
         }
     }
 
@@ -107,12 +110,12 @@ class SubtypeManager(context: Context) {
      *  that the subtype already exists.
      */
     fun addSubtype(subtype: Subtype): Boolean {
-        val subtypeToAdd = subtype.copy(id = System.currentTimeMillis())
         val subtypeList = subtypes
-        if (subtypeList.find { it.equalsExcludingId(subtype) } != null) {
-            return false
-        }
+        if (subtypeList.any { it.equalsExcludingId(subtype) }) return false
+        val nextId = maxOf(System.currentTimeMillis(), (subtypeList.maxOfOrNull { it.id } ?: 0L) + 1L)
+        val subtypeToAdd = subtype.copy(id = nextId)
         val newSubtypeList = subtypeList + subtypeToAdd
+        subtypes = newSubtypeList
         persistNewSubtypeList(newSubtypeList)
         return true
     }
@@ -137,14 +140,12 @@ class SubtypeManager(context: Context) {
     fun modifySubtypeWithSameId(subtypeToModify: Subtype) {
         val subtypeList = subtypes
         val index = subtypeList.indexOfFirst { subtypeToModify.id == it.id }
-        if (index >= 0 && index < subtypeList.size) {
+        if (index in subtypeList.indices) {
             val newSubtypeList = subtypeList.mapIndexed { n, subtype ->
-                if (n == index) {
-                    subtypeToModify
-                } else {
-                    subtype
-                }
+                if (n == index) subtypeToModify else subtype
             }
+            subtypes = newSubtypeList
+            if (activeSubtype.id == subtypeToModify.id) activeSubtype = subtypeToModify
             persistNewSubtypeList(newSubtypeList)
         }
     }
@@ -157,17 +158,16 @@ class SubtypeManager(context: Context) {
      */
     fun removeSubtype(subtypeToRemove: Subtype) {
         val subtypeList = subtypes
-        val indexToRemove = subtypeList.indexOf(subtypeToRemove)
-        if (indexToRemove in subtypeList.indices) {
-            val newSubtypeList = subtypeList.mapIndexedNotNull { n, subtype ->
-                if (n != indexToRemove) {
-                    subtype
-                } else {
-                    null
-                }
-            }
+        val newSubtypeList = subtypeList.filterNot { it.id == subtypeToRemove.id }
+        if (newSubtypeList.size != subtypeList.size) {
+            subtypes = newSubtypeList
             persistNewSubtypeList(newSubtypeList)
-            evaluateActiveSubtype(newSubtypeList)
+            if (newSubtypeList.isEmpty()) {
+                activeSubtype = Subtype.DEFAULT
+                scope.launch { prefs.localization.activeSubtypeId.set(Subtype.DEFAULT.id) }
+            } else if (activeSubtype.id == subtypeToRemove.id) {
+                switchToSubtypeById(newSubtypeList.first().id)
+            }
         }
     }
 
@@ -176,22 +176,10 @@ class SubtypeManager(context: Context) {
      */
     fun switchToPrevSubtype() = scope.launch {
         val subtypeList = subtypes
-        val cachedActiveSubtype = activeSubtype
-        var triggerNextSubtype = false
-        var newActiveSubtype: Subtype = Subtype.DEFAULT
-        for (subtype in subtypeList.asReversed()) {
-            if (triggerNextSubtype) {
-                triggerNextSubtype = false
-                newActiveSubtype = subtype
-            } else if (subtype == cachedActiveSubtype) {
-                triggerNextSubtype = true
-            }
-        }
-        if (triggerNextSubtype) {
-            newActiveSubtype = subtypeList.last()
-        }
-        prefs.localization.activeSubtypeId.set(newActiveSubtype.id)
-        activeSubtype = newActiveSubtype
+        if (subtypeList.size < 2) return@launch
+        val currentIndex = subtypeList.indexOfFirst { it.id == activeSubtype.id }
+        val index = if (currentIndex < 0) 0 else (currentIndex - 1 + subtypeList.size) % subtypeList.size
+        switchToSubtypeById(subtypeList[index].id)
     }
 
     /**
@@ -199,28 +187,15 @@ class SubtypeManager(context: Context) {
      */
     fun switchToNextSubtype() = scope.launch {
         val subtypeList = subtypes
-        val cachedActiveSubtype = activeSubtype
-        var triggerNextSubtype = false
-        var newActiveSubtype: Subtype = Subtype.DEFAULT
-        for (subtype in subtypeList) {
-            if (triggerNextSubtype) {
-                triggerNextSubtype = false
-                newActiveSubtype = subtype
-            } else if (subtype == cachedActiveSubtype) {
-                triggerNextSubtype = true
-            }
-        }
-        if (triggerNextSubtype) {
-            newActiveSubtype = subtypeList.first()
-        }
-        prefs.localization.activeSubtypeId.set(newActiveSubtype.id)
-        activeSubtype = newActiveSubtype
+        if (subtypeList.size < 2) return@launch
+        val currentIndex = subtypeList.indexOfFirst { it.id == activeSubtype.id }
+        val index = if (currentIndex < 0) 0 else (currentIndex + 1) % subtypeList.size
+        switchToSubtypeById(subtypeList[index].id)
     }
 
     fun switchToSubtypeById(id: Long) = scope.launch {
-        if (subtypes.any { it.id == id }) {
-            activeSubtype = getSubtypeById(id)!!
-            prefs.localization.activeSubtypeId.set(id)
-        }
+        val subtype = subtypes.firstOrNull { it.id == id } ?: return@launch
+        activeSubtype = subtype
+        prefs.localization.activeSubtypeId.set(id)
     }
 }

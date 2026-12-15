@@ -49,7 +49,8 @@ fun SelectSubtypePanel(modifier: Modifier = Modifier) {
     val listState = rememberLazyListState()
     val subtypes by subtypeManager.subtypesFlow.collectAsState()
 
-    val currentlySelected = subtypeManager.activeSubtype.id
+    val activeSubtype by subtypeManager.activeSubtypeFlow.collectAsState()
+    val currentlySelected = activeSubtype.id
 
     SnyggColumn(FlorisImeUi.SubtypePanel.elementName, modifier = modifier.safeDrawingPadding()) {
         SnyggRow(

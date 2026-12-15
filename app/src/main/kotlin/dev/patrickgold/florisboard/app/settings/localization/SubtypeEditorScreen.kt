@@ -32,6 +32,7 @@ fun SubtypeEditorScreen(id: Long?) = FlorisScreen {
             OutlinedTextField(value = languageTag, onValueChange = { languageTag = it.trim() }, label = { Text(stringRes(R.string.fcboard__language_tag)) }, supportingText = { Text("zh-CN / en-US / ja-JP") }, singleLine = true, isError = !valid)
             Button(enabled = valid, onClick = {
                 val subtype = (original ?: Subtype.DEFAULT).copy(
+                    id = original?.id ?: 0L,
                     primaryLocale = FlorisLocale.fromTag(languageTag),
                     nlpProviders = dev.patrickgold.florisboard.ime.core.SubtypeNlpProviderMap(
                         suggestion = if (languageTag.startsWith("zh", ignoreCase = true))
@@ -39,7 +40,11 @@ fun SubtypeEditorScreen(id: Long?) = FlorisScreen {
                         else dev.patrickgold.florisboard.ime.nlp.latin.LatinLanguageProvider.ProviderId,
                     ),
                 )
-                if (original == null) manager.addSubtype(subtype) else manager.modifySubtypeWithSameId(subtype)
+                if (original == null) {
+                    manager.addSubtype(subtype)
+                } else {
+                    manager.modifySubtypeWithSameId(subtype)
+                }
                 navController.popBackStack()
             }) { Text(stringRes(R.string.action__save)) }
         }
