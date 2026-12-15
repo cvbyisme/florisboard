@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">FlorisBoard CVBY</string>
+    <string name="app_name">FCBoard</string>
     <string name="key__phone_pause" comment="Label for the Pause key in the telephone keyboard layout">暂停</string>
     <string name="key__phone_wait" comment="Label for the Wait key in the telephone keyboard layout">等待</string>
     <string name="key_popup__threedots_alt" comment="Content description for the three-dots icon in a key popup">三点图标。如果可见，表明长按后可使用更多字符。</string>
@@ -1133,4 +1133,5 @@
     <string name="pref__keyboard__flick_key_hint_enabled__label">显示滑动提示</string>
     <string name="pref__keyboard__flick_key_hint_enabled__summary">将滑动按键作为提示显示。</string>
     <string name="pref__keyboard__flick_key_hint_placement__label">滑动提示位置</string>
+<string name="fcboard__language_tag">语言标签</string>
 </resources>
