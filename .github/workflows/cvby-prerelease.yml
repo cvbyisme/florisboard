@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fix/chinese-settings-warning-motion-20261213
+          ref: fix/fcboard-builtin-chinese
           submodules: recursive
       - uses: gradle/actions/wrapper-validation@v4
       - uses: actions/setup-java@v4
